@@ -1,0 +1,15 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<a href="create-project">Create-Project</a><hr>
+
+
+{% for x in projects %}
+<div><a href="project/{{x.id}}">{{x.title}}</a>-- {{x.description}} </div>
+    {% for i in x.tags.all %}    <!--for tags we use this  -->
+    <div>{{i}}</div>
+    {% endfor %}
+{% endfor %}
+
+{% endblock content %}
+
